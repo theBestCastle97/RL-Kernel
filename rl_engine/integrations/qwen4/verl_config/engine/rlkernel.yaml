@@ -1,0 +1,33 @@
+# Engine config for Qwen4-35B-A3B full-parameter rlkernel backend (QW4-50)
+_target_: rl_engine.integrations.qwen4.verl_engine.Qwen4RlkEngineConfig
+
+strategy: rlkernel
+full_param: True
+fsdp_full_shard: True
+expert_parallel_size: 1
+ulysses_sp_size: 1
+ple_parallel_size: 1
+param_offload: False
+optimizer_offload: False
+activation_recompute: False
+forward_only: False
+
+# Precision profile (QW4-05 BF16 + KV-FP4 release contract)
+kv_fp4: True
+kv_recipe_id: e4m3-per16/nvfp4-roundtrip-v1
+gdn_state_dtype: float32
+qsa_indexer_dtype: bfloat16
+ple_storage_dtype: bfloat16
+ple_frozen: True
+checkpoint_format: bf16
+
+# Built-in replay (bypasses verl outer worker VeOmni/Megatron-only R3 dispatch)
+enable_r3_replay: True
+enable_qsa_replay: True
+
+# Fail closed when qualified WS1 device providers are missing
+strict_mode: False
+
+entropy_chunk_rows: 1024
+max_model_len: 65536
+seed: 42

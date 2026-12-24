@@ -1,0 +1,4 @@
+# GRPO has no critic; reuse verl's dp critic config to satisfy the Hydra group.
+defaults:
+  - dp_critic
+  - _self_

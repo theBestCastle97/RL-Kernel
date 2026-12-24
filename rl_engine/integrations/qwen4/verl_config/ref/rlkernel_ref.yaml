@@ -1,0 +1,10 @@
+# Qwen4-35B-A3B rlkernel reference config (forward-only, frozen PLE)
+defaults:
+  - ref
+  - ../engine@rlkernel: rlkernel
+  - _self_
+
+_target_: rl_engine.integrations.qwen4.verl_engine.Qwen4RlkActorConfig
+
+rlkernel:
+  forward_only: True

@@ -1,0 +1,11 @@
+# Qwen4-35B-A3B rlkernel actor config, inheriting from verl's actor/actor.yaml
+defaults:
+  - ../optim@optim: fsdp
+  - ../engine@rlkernel: rlkernel
+  - actor
+  - _self_
+
+_target_: rl_engine.integrations.qwen4.verl_engine.Qwen4RlkActorConfig
+
+strategy: rlkernel
+use_remove_padding: True

@@ -1,0 +1,3 @@
+# @package _global_
+# RL-Kernel Qwen4-35B-A3B full-parameter engine (rl_engine/integrations/qwen4/verl_engine.py)
+model_engine: rlkernel
